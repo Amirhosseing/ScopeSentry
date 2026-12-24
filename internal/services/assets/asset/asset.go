@@ -278,6 +278,9 @@ func (s *service) GetAssetByID(ctx *gin.Context, id string) (*models.Asset, erro
 	if err != nil {
 		return nil, err
 	}
+	if assetByID == nil {
+		return nil, nil
+	}
 	httpBody, err := s.assetRepo.FindBodyByHash(context.Background(), assetByID.ResponseBodyHash)
 	if err != nil {
 		return nil, err
